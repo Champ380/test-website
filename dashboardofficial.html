@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sibulan Poblacion Portal - Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#ffb690",
+                    "inverse-surface": "#263143",
+                    "outline-variant": "#c3c6d1",
+                    "on-tertiary-fixed": "#341100",
+                    "on-surface": "#111c2d",
+                    "error": "#ba1a1a",
+                    "secondary": "#515f74",
+                    "tertiary-fixed": "#ffdbca",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#723610",
+                    "on-primary-container": "#799dd6",
+                    "surface-tint": "#3a5f94",
+                    "surface-container": "#e7eeff",
+                    "on-error": "#ffffff",
+                    "on-background": "#111c2d",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#dee8ff",
+                    "primary": "#001e40",
+                    "inverse-on-surface": "#ecf1ff",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#a7c8ff",
+                    "on-secondary-container": "#57657a",
+                    "tertiary": "#381300",
+                    "surface-container-low": "#f0f3ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#d8e3fb",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "surface-dim": "#cfdaf2",
+                    "primary-fixed": "#d5e3ff",
+                    "inverse-primary": "#a7c8ff",
+                    "on-tertiary-container": "#d8885c",
+                    "tertiary-container": "#592300",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "secondary-fixed": "#d5e3fc",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#003366",
+                    "on-surface-variant": "#43474f",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "surface-bright": "#f9f9ff",
+                    "outline": "#737780",
+                    "background": "#f9f9ff",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#001b3c",
+                    "surface-variant": "#d8e3fb",
+                    "surface": "#f9f9ff",
+                    "secondary-container": "#d5e3fc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-white overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md flex justify-between items-center px-6 h-16 w-full ml-auto font-public-sans leading-relaxed tracking-tight">
+<div class="flex items-center space-x-8">
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative hidden lg:block">
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-primary-container/20">
+<a href="officialprofile.html">
+    <img alt="Administrator Profile" data-alt="professional portrait of a middle-aged male administrator in a clean office environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3eRNk51NXHsiyilRkv2g5hjrQn5HCIMh7xu227oCA1jJlN-2YJpD6U3KGlS2qI_-NM8-gSOu8zT9hODI-yIZFcRQCeYQZ8VD_BeXHEOYmbnuqzk-1Ilx_CxqoKaHp3zmgtb1gAxfyn_rTzjLCJuv34xudZq3lX3dQgro3ams25C1qYRn5G59njRdDZT2aJvLm8a5LHWnzzY1nMuAUCddGWgNHH1ony7YidrxTl82VjCSpJFqVufe5VDZPAQXCpL4X7xLCzS-TQEY"/>
+</a>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 z-[60] bg-slate-100 dark:bg-slate-900 flex flex-col py-6 border-r border-slate-200/50 dark:border-slate-800/50 font-public-sans text-sm font-medium">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-black text-blue-950 dark:text-white uppercase tracking-widest">Barangay Portal</h1>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1 opacity-70">Sibulan, Poblacion</p>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center space-x-3 bg-white dark:bg-slate-800 text-blue-900 dark:text-white rounded-l-none rounded-r-full shadow-sm font-bold border-l-4 border-blue-900 px-4 py-3 transition-transform duration-150" href="dashboardofficial.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialresidentprofilemanagement.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>User Profiles</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialfacilities.html">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span>Facilities</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialinventory.html">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialbooking.html">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span>Reservations</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialevent.html">
+<span class="material-symbols-outlined" data-icon="event_available">analytics</span>
+<span>Events</span>
+</a>
+<!--
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officiallogs.html">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span>Logs</span>
+</a>
+-->
+</nav>
+<!-- BOTTOM SIDEBAR -->
+<div class="px-4 mt-auto pt-1 border-t border-slate-200/30">
+
+    <!-- USER CARD -->
+    <div
+        class="flex items-center gap-3 px-3 py-3 mb-3 rounded-xl bg-slate-200/40 dark:bg-slate-800/50">
+
+        <!-- AVATAR -->
+        <div
+            class="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center overflow-hidden font-bold">
+
+            <!-- IMAGE -->
+            <img
+                id="user_avatar"
+                src=""
+                alt="Profile Avatar"
+                class="w-full h-full object-cover hidden">
+
+            <!-- FALLBACK INITIAL -->
+            <span id="user_initial">
+                U
+            </span>
+        </div>
+
+        <!-- USER INFO -->
+        <div class="min-w-0">
+
+            <h2
+                id="user_name"
+                class="text-sm font-bold text-slate-800 dark:text-white truncate">
+                Loading...
+            </h2>
+
+            <p
+                id="user_role"
+                class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Resident
+            </p>
+        </div>
+    </div>
+
+    <!-- LOGOUT -->
+    <button
+        id="logout_btn"
+        class="w-full flex items-center gap-3 text-error hover:bg-error-container/20 rounded-lg px-4 py-3 hover:translate-x-1 transition-transform duration-150">
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <span>
+            Logout
+        </span>
+    </button>
+
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 min-h-screen relative">
+<!-- Institutional Breadcrumb -->
+<div class="backdrop-blur-sm px-8 py-2 text-[15px] font-bold uppercase tracking-[0.2em] text-on-surface-variant border-b border-outline-variant/10">
+      Navigation / Dashboard
+</div>
+
+
+<!-- Content Area -->
+<div class="p-8 max-w-7xl mx-auto ml-0 space-y-12">
+<!-- 1. Operational Metrics (Bento Style) -->
+<section>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="col-span-1 md:col-span-1 bg-surface-container-low p-6 rounded-xl relative overflow-hidden group">
+<div class="relative z-10">
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-wider block mb-1">Verified Residents</span>
+<h2
+    id="resident_count"
+    class="text-4xl font-black text-primary tracking-tighter">
+    0
+</h2>
+</div>
+<span class="absolute -right-4 -bottom-4 text-9xl opacity-5 text-primary material-symbols-outlined" data-icon="groups">groups</span>
+</div>
+<div class="col-span-1 md:col-span-1 bg-primary text-on-primary p-6 rounded-xl relative overflow-hidden shadow-2xl">
+<div class="relative z-10">
+<span class="text-on-primary/60 font-label text-xs uppercase tracking-wider block mb-1">Active Reservations</span>
+<h2 class="text-4xl font-black tracking-tighter">42</h2>
+<p class="mt-4 text-xs text-on-primary/80 leading-relaxed">
+                                8 pending approval for this week.
+                            </p>
+</div>
+</div>
+</section>
+<!-- Report Generation Section (NEW) -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-2xl font-black text-primary tracking-tight">Institutional Reporting</h3>
+<p class="text-on-surface-variant text-sm font-medium">Generate official documentation for compliance and review.</p>
+</div>
+<div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/10 shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-end">
+<div class="space-y-2">
+<label class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant flex items-center">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="assessment">assessment</span>
+                    Report Category
+                </label>
+<select class="w-full bg-white border border-outline-variant/30 rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none appearance-none cursor-pointer">
+<option>Resident Registry Census</option>
+<option>Facility Utilization Summary</option>
+<option>Inventory Depletion Report</option>
+<option>Community Booking History</option>
+<option>Audit Log Trail</option>
+</select>
+</div>
+<div class="space-y-2 lg:col-span-2">
+<label class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant flex items-center">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="calendar_month">calendar_month</span>
+                    Date Range Selection
+                </label>
+<div class="grid grid-cols-2 gap-4">
+<input class="w-full bg-white border border-outline-variant/30 rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" type="date" value="2024-01-01"/>
+<input class="w-full bg-white border border-outline-variant/30 rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" type="date" value="2024-12-31"/>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-3">
+<button class="flex-1 bg-primary text-on-primary px-4 py-3 rounded-lg text-[10px] font-black uppercase tracking-widest flex items-center justify-center space-x-2 hover:bg-primary-container transition-all shadow-md active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span>Generate PDF</span>
+</button>
+<button class="flex-1 bg-white text-primary border border-primary px-4 py-3 rounded-lg text-[10px] font-black uppercase tracking-widest flex items-center justify-center space-x-2 hover:bg-primary/5 transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="csv">csv</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant/10 flex items-center space-x-4 text-[10px] text-on-surface-variant italic">
+<span class="material-symbols-outlined text-xs" data-icon="info">info</span>
+<span>Reports take approximately 10-15 seconds to compile based on dataset size.</span>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- 2. Resident Registry (Left Column) -->
+<section class="lg:col-span-8 space-y-6">
+<div class="flex items-end justify-between">
+<div>
+<h3 class="text-2xl font-black text-primary tracking-tight">Resident Registry</h3>
+<p class="text-on-surface-variant text-sm mt-1">Manage official citizen records and digital IDs.</p>
+</div>
+<button class="bg-surface-container-high hover:bg-surface-container-highest px-4 py-2 rounded font-bold text-xs flex items-center space-x-2 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+<span>Filter Results</span>
+</button>
+</div>
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container/50 border-b border-outline-variant/10">
+<tr>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Citizen Name</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Purok</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Status</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="h-8 w-8 rounded bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">JD</div>
+<div>
+<p class="font-bold text-sm">Juan Dela Cruz</p>
+<p class="text-[10px] text-on-surface-variant">ID: 882-9901</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Zone 1-A</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-700 uppercase">Verified</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end space-x-2">
+<button class="p-1.5 hover:bg-slate-200 rounded transition-colors material-symbols-outlined text-lg" data-icon="visibility">visibility</button>
+<button class="p-1.5 hover:bg-slate-200 rounded transition-colors material-symbols-outlined text-lg" data-icon="edit">edit</button>
+<button class="p-1.5 hover:bg-error/10 text-error rounded transition-colors material-symbols-outlined text-lg" data-icon="delete">delete</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="h-8 w-8 rounded bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">MS</div>
+<div>
+<p class="font-bold text-sm">Maria Santos</p>
+<p class="text-[10px] text-on-surface-variant">ID: 882-7721</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Zone 3-C</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-700 uppercase">Pending Review</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end space-x-2">
+<button class="p-1.5 hover:bg-slate-200 rounded transition-colors material-symbols-outlined text-lg" data-icon="visibility">visibility</button>
+<button class="p-1.5 hover:bg-slate-200 rounded transition-colors material-symbols-outlined text-lg" data-icon="edit">edit</button>
+<button class="p-1.5 hover:bg-error/10 text-error rounded transition-colors material-symbols-outlined text-lg" data-icon="delete">delete</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="h-8 w-8 rounded bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">AL</div>
+<div>
+<p class="font-bold text-sm">Antonio Luna</p>
+<p class="text-[10px] text-on-surface-variant">ID: 882-3344</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Zone 2-B</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-700 uppercase">Verified</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end space-x-2">
+<button class="p-1.5 hover:bg-slate-200 rounded transition-colors material-symbols-outlined text-lg" data-icon="visibility">visibility</button>
+<button class="p-1.5 hover:bg-slate-200 rounded transition-colors material-symbols-outlined text-lg" data-icon="edit">edit</button>
+<button class="p-1.5 hover:bg-error/10 text-error rounded transition-colors material-symbols-outlined text-lg" data-icon="delete">delete</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-surface-container/30 flex justify-center">
+<button class="text-xs font-bold text-primary hover:underline">View All 14k Records</button>
+</div>
+</div>
+</section>
+<!-- 3. Activity Log (Right Column) -->
+<aside class="lg:col-span-4 space-y-6">
+<h3 class="text-xl font-black text-primary tracking-tight">Activity Log</h3>
+<div class="bg-white border-l-4 border-primary shadow-sm p-5 space-y-6 rounded-r-xl">
+<div class="flex space-x-4">
+<div class="flex-shrink-0 mt-1">
+<div class="h-2 w-2 rounded-full bg-primary ring-4 ring-primary/10"></div>
+</div>
+<div>
+<p class="text-xs font-bold text-primary">System Update</p>
+<p class="text-sm text-on-surface-variant mt-1">Admin 'S. Garcia' updated status of Gymnasium to <span class="font-bold text-on-surface">Closed for Maintenance</span>.</p>
+<p class="text-[10px] font-label text-slate-400 mt-2">12 minutes ago</p>
+</div>
+</div>
+<div class="flex space-x-4">
+<div class="flex-shrink-0 mt-1">
+<div class="h-2 w-2 rounded-full bg-slate-300"></div>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500">Registry Modification</p>
+<p class="text-sm text-on-surface-variant mt-1">New citizen profile added for 'Roberto Gomez'.</p>
+<p class="text-[10px] font-label text-slate-400 mt-2">2 hours ago</p>
+</div>
+</div>
+<div class="flex space-x-4">
+<div class="flex-shrink-0 mt-1">
+<div class="h-2 w-2 rounded-full bg-slate-300"></div>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500">Inventory Alert</p>
+<p class="text-sm text-on-surface-variant mt-1">Projector X-90 marked as 'Out for Repair'.</p>
+<p class="text-[10px] font-label text-slate-400 mt-2">5 hours ago</p>
+</div>
+</div>
+<button class="w-full py-2 border border-outline-variant/30 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant hover:bg-slate-50 rounded transition-all">View Full Audit Trail</button>
+</div>
+</aside>
+</div>
+<!-- 4. Facility Status Management -->
+<section class="space-y-6">
+<h3 class="text-2xl font-black text-primary tracking-tight">Facility Management</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- The Rooftop -->
+<div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl overflow-hidden group shadow-sm">
+<div class="h-40 relative">
+<img alt="The Rooftop Facility" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-500" data-alt="modern open-air rooftop event space with glass railings and sunset city view in soft focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZPjPxNrH0aqEwvYgskjF-b-n2DrAaYf3kVRLzoD44lIWx13M2HVpR-u5K2CNnF_QehywLWDKM57H-G074W6QIxNTejDCjfBEabhQj_b9lpjfgcjGenTwjzds4ex-lYLqU6mfAelTE3V6Zd291gyuefuN5M5sPFLA0M-jOv7WvgVTyIy_c33TDM7iJR0NgzfQtf88nShxq6alWhOJILoXQ5xvKYfHSI7Qp7vLIGmOkPPr0YoHiUrIq-uwL20U2fWUY3iIhOEIw3Qk"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-3 py-1 rounded-full flex items-center space-x-2 shadow-sm">
+<div class="h-2 w-2 rounded-full bg-green-500"></div>
+<span class="text-[10px] font-bold uppercase tracking-tight">Active</span>
+</div>
+</div>
+<div class="p-5">
+<h4 class="font-black text-lg text-primary">The Rooftop</h4>
+<p class="text-sm text-on-surface-variant line-clamp-2 mt-1">Open-air multi-functional deck for community events and sunset viewing.</p>
+<div class="mt-6 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="relative inline-block w-10 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-primary-container appearance-none cursor-pointer translate-x-5 transition-transform duration-200" id="toggle-1" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-primary cursor-pointer" for="toggle-1"></label>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Operational</span>
+</div>
+<button class="text-primary font-bold text-xs hover:underline flex items-center">
+                                    Edit Details
+                                    <span class="material-symbols-outlined text-sm ml-1" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Multipurpose Room -->
+<div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl overflow-hidden group shadow-sm">
+<div class="h-40 relative">
+<img alt="Multipurpose Room" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-500" data-alt="spacious bright multipurpose meeting room with large windows and minimalist furniture in daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL4c6CeU-SYVTrOf1qUNOqbSxg0nk2e2SNoLhrqwQ98inrBccOH7ozwxcChlOBc6lnHIgCM0bgxlctakb1eTbq32bCe77SjJNRHRQjG5mNDL0eWcHk6k0G6ofg3E3Nhdkio6YCexIWhT6iAWoQ5cIsbBUcyvLZg2uotDSOopAUHBzW2Z1-XlFAPJlS2xh4QmRagd3-udbLBoyYytK7gcnBT9zIHCXLQawSmf_1EWingbvaV-9tqaGC7xz8todt-hUqaCJSaZLEn5k"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-3 py-1 rounded-full flex items-center space-x-2 shadow-sm">
+<div class="h-2 w-2 rounded-full bg-green-500"></div>
+<span class="text-[10px] font-bold uppercase tracking-tight">Active</span>
+</div>
+</div>
+<div class="p-5">
+<h4 class="font-black text-lg text-primary">Multipurpose Room</h4>
+<p class="text-sm text-on-surface-variant line-clamp-2 mt-1">Indoor air-conditioned hall for seminars, workshops and town hall meetings.</p>
+<div class="mt-6 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="relative inline-block w-10 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-primary-container appearance-none cursor-pointer translate-x-5 transition-transform duration-200" id="toggle-2" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-primary cursor-pointer" for="toggle-2"></label>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Operational</span>
+</div>
+<button class="text-primary font-bold text-xs hover:underline flex items-center">
+                                    Edit Details
+                                    <span class="material-symbols-outlined text-sm ml-1" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Gymnasium -->
+<div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl overflow-hidden group shadow-sm">
+<div class="h-40 relative">
+<img alt="Gymnasium" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-500" data-alt="indoor basketball court with polished wooden floor and high ceilings under bright artificial lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCugbjcEZ3PbCDe6plzV5-Xdxx6uY78BJ8j3udAuOjr9dE83GO7E_KkSU277-dI7zonUYowfj5RLSQDKYoq1x50Pid6W_T3MxaAiaqjgoUyVQhR5be750-KkitC8fF7rNPh5KwGQP0Mr6IGSwl1gs06Hw4aklOZLuz9MvZkn2O5SG8dl9o5xwKyO1Z-Iblit_XsjpKamvkzuZpSCacTC2Srz-qH1gQ_tllgJ46wj8vZtsQr4_DihMxlkQcA2_a9ZQ_m40XsVu0ivDI"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-3 py-1 rounded-full flex items-center space-x-2 shadow-sm">
+<div class="h-2 w-2 rounded-full bg-error"></div>
+<span class="text-[10px] font-bold uppercase tracking-tight text-error">Maintenance</span>
+</div>
+</div>
+<div class="p-5">
+<h4 class="font-black text-lg text-primary">Gymnasium</h4>
+<p class="text-sm text-on-surface-variant line-clamp-2 mt-1">Full-sized basketball court and sporting arena for active community recreation.</p>
+<div class="mt-6 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="relative inline-block w-10 align-middle select-none">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-slate-300 appearance-none cursor-pointer transition-transform duration-200" id="toggle-3" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-300 cursor-pointer" for="toggle-3"></label>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Offline</span>
+</div>
+<button class="text-primary font-bold text-xs hover:underline flex items-center">
+                                    Edit Details
+                                    <span class="material-symbols-outlined text-sm ml-1" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Inventory Management (Asymmetric Grid) -->
+<section class="space-y-6 pb-20">
+<div class="flex items-center justify-between">
+<h3 class="text-2xl font-black text-primary tracking-tight">Community Inventory</h3>
+<div class="flex space-x-4">
+<button class="flex items-center space-x-2 text-xs font-bold text-primary group">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+<span class="group-hover:underline">Export CSV</span>
+</button>
+<button class="flex items-center space-x-2 text-xs font-bold text-primary group">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="group-hover:underline">Add Equipment</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- High Priority Item -->
+<div class="md:col-span-2 bg-surface-container-low p-6 rounded-xl flex items-start justify-between">
+<div class="space-y-4">
+<div class="flex items-center space-x-3">
+<div class="h-12 w-12 bg-primary-container rounded-lg flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+</div>
+<div>
+<h5 class="font-black text-lg leading-none">EPSON Projector X-90</h5>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Electronics / AV Gear</span>
+</div>
+</div>
+<div class="flex space-x-8 pt-2">
+<div>
+<p class="text-[10px] font-black uppercase text-on-surface-variant opacity-60">Total Stock</p>
+<p class="text-xl font-bold">12 Units</p>
+</div>
+<div>
+<p class="text-[10px] font-black uppercase text-on-surface-variant opacity-60">Available</p>
+<p class="text-xl font-bold text-primary">04 Units</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end space-y-2">
+<button class="bg-primary text-on-primary px-4 py-2 rounded text-[10px] font-bold uppercase tracking-widest hover:bg-primary-container transition-all">Update Stock</button>
+<button class="bg-white px-4 py-2 rounded text-[10px] font-bold uppercase tracking-widest border border-outline-variant/30">View History</button>
+</div>
+</div>
+<!-- Item Small -->
+<div class="bg-surface-container p-6 rounded-xl space-y-4">
+<div class="h-10 w-10 bg-white rounded flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary" data-icon="chair">chair</span>
+</div>
+<div>
+<h5 class="font-black text-md leading-none">Plastic Chairs</h5>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Furniture</span>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<p class="text-xl font-bold">350</p>
+<p class="text-[10px] font-medium text-green-600">In Stock</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="edit_note">edit_note</button>
+</div>
+</div>
+<!-- Item Small (Warning) -->
+<div class="bg-error-container/20 p-6 rounded-xl space-y-4 border border-error-container">
+<div class="h-10 w-10 bg-white rounded flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-error" data-icon="cleaning_services">cleaning_services</span>
+</div>
+<div>
+<h5 class="font-black text-md leading-none">Cleaning Kits</h5>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Sanitation</span>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<p class="text-xl font-bold text-error">02</p>
+<p class="text-[10px] font-black text-error uppercase tracking-tighter">Low Supply</p>
+</div>
+<button class="material-symbols-outlined text-error hover:scale-110 transition-transform" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+
+<script type="module" src="bottomleftprofile.js"></script>
+<script type="module" src="verifieduser.js"></script>
+</body>
+</html>
